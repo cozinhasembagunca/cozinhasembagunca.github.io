@@ -100,6 +100,7 @@
     scrollbar-width: none;
   }
   .filtros::-webkit-scrollbar { display: none; }
+  .filtros[hidden] { display: none; }
 
   .etiqueta {
     flex: none;
@@ -317,8 +318,9 @@
     if (!produtos.length) {
       gaveta.replaceChildren(el('div', { class: 'aviso-gaveta' },
         el('p', {}, 'Os primeiros achados entram aqui nesta semana.'),
-        el('p', {}, 'Enquanto isso, os vídeos já estão saindo no ',
-          el('a', { href: 'https://www.tiktok.com/@cozinhasembagunca' }, 'TikTok'), '.')));
+        el('p', {}, 'Enquanto isso, siga a gente no ',
+          el('a', { href: 'https://www.tiktok.com/@cozinhasembagunca' }, 'TikTok'),
+          ' para ver cada achado em vídeo assim que sair.')));
       return;
     }
     gaveta.classList.toggle('pronta', animar);
