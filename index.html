@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozinha Sem Bagunça · achados de cozinha e organização</title>
+<meta name="description" content="Achados de cozinha e organização que acabam com a bagunça. Links para Shopee, Mercado Livre e Amazon.">
+<meta property="og:title" content="Cozinha Sem Bagunça">
+<meta property="og:description" content="Achados de cozinha e organização que acabam com a bagunça.">
+<meta name="theme-color" content="#EAF1EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='40' rx='8' fill='%231D3C9A'/%3E%3Crect x='10' y='20' width='20' height='28' rx='3' fill='%23EAF1EC'/%3E%3Crect x='34' y='20' width='20' height='12' rx='3' fill='%23F2D24B'/%3E%3Crect x='34' y='36' width='20' height='12' rx='3' fill='%23EAF1EC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azulejo: #EAF1EC;      /* fundo: azulejo verde-água bem claro */
+    --rejunte: #D3E0D7;      /* linhas do azulejo e divisórias da gaveta */
+    --esmalte: #1D3C9A;      /* azul de panela esmaltada: marca, botões */
+    --tinta: #1A2240;        /* texto */
+    --esponja: #F2D24B;      /* amarelo esponja: só para "oferta do dia" */
+    --branco: #FFFFFF;
+    --raio-gaveta: 22px;
+    --raio-divisoria: 12px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    color: var(--tinta);
+    font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    background-color: var(--azulejo);
+    /* grade de azulejo 10x10 cm, discreta */
+    background-image:
+      linear-gradient(var(--rejunte) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rejunte) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+  }
+
+  .pagina {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 2.25rem 1.125rem 3rem;
+  }
+
+  /* ---------- topo ---------- */
+  .marca {
+    margin: 0;
+    font-family: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.9rem, 15vw, 4.1rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--esmalte);
+  }
+  .marca span { display: block; }
+  .marca span:nth-child(2) { padding-left: 0.9em; }
+
+  .proposta {
+    margin: 1rem 0 0;
+    max-width: 26ch;
+    font-size: 1.1875rem;
+    line-height: 1.4;
+  }
+
+  .redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .redes a {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    border: 2px solid var(--esmalte);
+    border-radius: 999px;
+    color: var(--esmalte);
+    background: var(--branco);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .redes a:hover { background: var(--esmalte); color: var(--branco); }
+
+  /* ---------- etiquetas de rotulador (filtros) ---------- */
+  .filtros {
+    display: flex;
+    gap: 0.5rem;
+    margin: 2rem -1.125rem 0;
+    padding: 0.25rem 1.125rem 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filtros::-webkit-scrollbar { display: none; }
+
+  .etiqueta {
+    flex: none;
+    position: relative;
+    padding: 0.4rem 0.85rem 0.45rem;
+    border: 0;
+    border-radius: 3px;
+    background: var(--tinta);
+    color: var(--branco);
+    font: 700 0.9375rem/1.2 "Atkinson Hyperlegible", system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    /* fita de rotulador: relevo leve e pontas cortadas */
+    box-shadow: inset 0 -2px 0 rgba(255,255,255,0.12), inset 0 1px 0 rgba(0,0,0,0.35);
+    clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, 4px 100%, 0 50%);
+    opacity: 0.55;
+  }
+  .etiqueta[aria-pressed="true"] { background: var(--esmalte); opacity: 1; }
+
+  /* ---------- a gaveta (grade de produtos) ---------- */
+  .gaveta {
+    margin-top: 1rem;
+    padding: 10px;
+    border-radius: var(--raio-gaveta);
+    background: var(--esmalte);
+  }
+  .divisorias {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .compartimento {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--raio-divisoria);
+    background: var(--branco);
+    overflow: hidden;
+  }
+  .compartimento.destaque { grid-column: 1 / -1; }
+
+  .foto {
+    aspect-ratio: 1 / 1;
+    background: var(--azulejo);
+  }
+  .compartimento.destaque .foto { aspect-ratio: 16 / 10; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.7rem 0.75rem 0.8rem;
+  }
+  .selo {
+    align-self: flex-start;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    background: var(--esponja);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .nome {
+    margin: 0;
+    font-size: 0.96875rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .detalhe { margin: 0; font-size: 0.875rem; color: #4A5272; }
+  .preco { margin: 0.15rem 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; }
+
+  .botao {
+    margin-top: auto;
+    padding-top: 0.55rem;
+  }
+  .botao a {
+    display: block;
+    padding: 0.55rem 0.6rem;
+    border-radius: 8px;
+    background: var(--esmalte);
+    color: var(--branco);
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .botao a:hover { background: #142C76; }
+
+  /* gaveta vazia ou com erro */
+  .aviso-gaveta {
+    margin: 0;
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--raio-divisoria);
+    background: var(--branco);
+  }
+  .aviso-gaveta p { margin: 0 0 0.75rem; }
+  .aviso-gaveta p:last-child { margin-bottom: 0; }
+  .aviso-gaveta a { color: var(--esmalte); font-weight: 700; }
+
+  /* ---------- rodapé ---------- */
+  .transparencia {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--rejunte);
+    font-size: 0.875rem;
+    color: #3B4466;
+  }
+  .transparencia p { margin: 0 0 0.6rem; max-width: 60ch; }
+
+  /* ---------- acessibilidade ---------- */
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--esponja);
+    outline-offset: 3px;
+  }
+  .etiqueta:focus-visible { clip-path: none; }
+
+  /* um único momento de movimento: os itens assentam na gaveta ao carregar */
+  @media (prefers-reduced-motion: no-preference) {
+    .gaveta.pronta .compartimento {
+      animation: assentar 420ms cubic-bezier(.2,.8,.2,1) both;
+      animation-delay: calc(var(--i, 0) * 45ms);
+    }
+    @keyframes assentar {
+      from { transform: translateY(-14px); opacity: 0; }
+      to   { transform: none; opacity: 1; }
+    }
+  }
+
+  @media (min-width: 30rem) {
+    .pagina { padding-top: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <header>
+    <h1 class="marca"><span>Cozinha</span><span>sem bagunça</span></h1>
+    <p class="proposta">Achados baratos que organizam a cozinha de verdade. Escolha um e vá direto para a loja.</p>
+    <ul class="redes" aria-label="Redes sociais">
+      <li><a href="https://www.tiktok.com/@cozinhasembagunca" rel="me noopener">TikTok</a></li>
+      <li><a href="https://www.instagram.com/cozinhasembagunca/" rel="me noopener">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@cozinhasembagunca" rel="me noopener">YouTube</a></li>
+    </ul>
+  </header>
+
+  <nav class="filtros" aria-label="Filtrar achados por tipo" id="filtros"></nav>
+
+  <section class="gaveta" id="gaveta" aria-live="polite" aria-label="Achados">
+    <p class="aviso-gaveta">Carregando os achados…</p>
+  </section>
+
+  <footer class="transparencia">
+    <p><strong>Links de afiliado (#publi).</strong> Se você comprar por um link desta página, a Cozinha Sem Bagunça recebe uma comissão da loja. Você não paga nada a mais por isso.</p>
+    <p>Preço e estoque mudam rápido. O valor mostrado aqui é de referência; o que vale é o da loja na hora da compra.</p>
+    <p>A narração dos nossos vídeos é feita com voz gerada por IA.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const gaveta = document.getElementById('gaveta');
+  const filtros = document.getElementById('filtros');
+  let produtos = [];
+  let categoriaAtual = 'Todos';
+
+  const lojas = { 'Shopee': 'Ver na Shopee', 'Mercado Livre': 'Ver no Mercado Livre', 'Amazon': 'Ver na Amazon' };
+
+  const el = (tag, attrs = {}, ...filhos) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') n.className = v;
+      else if (k === 'style') n.setAttribute('style', v);
+      else n.setAttribute(k, v);
+    }
+    for (const f of filhos) if (f != null) n.append(f);
+    return n;
+  };
+
+  function desenharFiltros() {
+    const cats = ['Todos', ...new Set(produtos.map(p => p.categoria).filter(Boolean))];
+    filtros.hidden = cats.length < 3;
+    filtros.replaceChildren(...cats.map(c => {
+      const b = el('button', { class: 'etiqueta', type: 'button', 'aria-pressed': String(c === categoriaAtual) }, c);
+      b.addEventListener('click', () => { categoriaAtual = c; desenharFiltros(); desenharGaveta(false); });
+      return b;
+    }));
+  }
+
+  function cartao(p, i) {
+    const img = p.imagem
+      ? el('img', { src: p.imagem, alt: p.nome, loading: i < 4 ? 'eager' : 'lazy', decoding: 'async' })
+      : null;
+    const loja = p.loja || '';
+    return el('li', { class: 'compartimento' + (p.destaque ? ' destaque' : ''), style: `--i:${i}` },
+      el('div', { class: 'foto' }, img),
+      el('div', { class: 'info' },
+        p.destaque ? el('span', { class: 'selo' }, 'Oferta do dia') : null,
+        el('h2', { class: 'nome' }, p.nome),
+        p.preco ? el('p', { class: 'preco' }, p.preco) : null,
+        loja ? el('p', { class: 'detalhe' }, loja) : null,
+        el('div', { class: 'botao' },
+          el('a', { href: p.link, rel: 'sponsored noopener', target: '_blank' }, lojas[loja] || 'Ver na loja'))
+      )
+    );
+  }
+
+  function desenharGaveta(animar) {
+    const lista = produtos
+      .filter(p => categoriaAtual === 'Todos' || p.categoria === categoriaAtual)
+      .sort((a, b) => (b.destaque === true) - (a.destaque === true));
+
+    if (!produtos.length) {
+      gaveta.replaceChildren(el('div', { class: 'aviso-gaveta' },
+        el('p', {}, 'Os primeiros achados entram aqui nesta semana.'),
+        el('p', {}, 'Enquanto isso, os vídeos já estão saindo no ',
+          el('a', { href: 'https://www.tiktok.com/@cozinhasembagunca' }, 'TikTok'), '.')));
+      return;
+    }
+    gaveta.classList.toggle('pronta', animar);
+    gaveta.replaceChildren(el('ul', { class: 'divisorias' }, ...lista.map(cartao)));
+  }
+
+  fetch('produtos.json?v=' + Date.now())
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(dados => {
+      produtos = (Array.isArray(dados) ? dados : dados.produtos || []).filter(p => p && p.nome && p.link);
+      desenharFiltros();
+      desenharGaveta(true);
+    })
+    .catch(() => {
+      filtros.hidden = true;
+      gaveta.replaceChildren(el('div', { class: 'aviso-gaveta' },
+        el('p', {}, 'A lista de achados não carregou. Atualize a página para tentar de novo.')));
+    });
+})();
+</script>
+</body>
+</html>
